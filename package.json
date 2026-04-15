@@ -1,0 +1,12 @@
+{
+  "name": "rks-delights-backend",
+  "version": "1.0.0",
+  "description": "Backend API for RK's Delights visitor counter and contact backups",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

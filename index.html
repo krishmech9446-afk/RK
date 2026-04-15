@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rks Delights - Premium food destination for recipes, healthy eating, world cuisines, and online ordering inspiration.">
+  <meta name="keywords" content="Rks Delights, food recipes, healthy meals, cuisines, online food order, nutrition">
+  <meta name="author" content="Rks Delights">
+  <meta property="og:title" content="Rks Delights | Premium Food & Recipe Experience">
+  <meta property="og:description" content="Discover appetizing recipes, nutrition tips, and menu delights with Rks Delights.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="https://via.placeholder.com/32x32.png?text=R" type="image/png">
+  <title>Rks Delights | Premium Food Website</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =======================
+       Base Theme Variables
+    ======================== */
+    :root {
+      --bg: #fff9f2;
+      --surface: #ffffff;
+      --surface-2: #fff3e6;
+      --text: #35241c;
+      --text-muted: #6d5144;
+      --primary: #d9482b;
+      --primary-dark: #b9341a;
+      --secondary: #f39a2f;
+      --accent: #ffe2bf;
+      --border: #f2d5b9;
+      --shadow: 0 10px 24px rgba(53, 36, 28, 0.12);
+      --radius: 16px;
+      --container: 1200px;
+      --success: #2f7d32;
+      --danger: #b71c1c;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1e1511;
+      --surface: #2c201a;
+      --surface-2: #35261f;
+      --text: #fbeee2;
+      --text-muted: #d3b9a9;
+      --primary: #ff6c4b;
+      --primary-dark: #ff5b34;
+      --secondary: #ffb44a;
+      --accent: #4a352a;
+      --border: #5a4234;
+      --shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Open Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; border-radius: 12px; }
+    .container { width: min(92%, var(--container)); margin: 0 auto; }
+    .section { padding: 4.5rem 0; }
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle { color: var(--text-muted); max-width: 760px; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 0.8rem 1.1rem;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(217, 72, 43, 0.25);
+      outline: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =======================
+       Header / Navbar
+    ======================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+    }
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+    .nav-links.open {
+      max-height: 420px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.active {
+      background: var(--accent);
+      color: var(--primary);
+      outline: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .icon-btn:hover, .icon-btn:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .social-top {
+      display: none;
+      gap: 0.35rem;
+    }
+    .social-top a {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .social-top img { width: 16px; height: 16px; border-radius: 0; }
+
+    /* =======================
+       Hero Section
+    ======================== */
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(120deg, rgba(24, 12, 7, 0.55), rgba(217, 72, 43, 0.42)),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1700&q=80") center/cover no-repeat;
+      color: #fff;
+      position: relative;
+    }
+    .hero-content { max-width: 760px; padding: 4.8rem 0; }
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      line-height: 1.12;
+      margin-bottom: 0.9rem;
+    }
+    .hero p { color: #f8e9df; max-width: 60ch; }
+    .hero-actions {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .search-bar {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.94);
+      padding: 0.5rem;
+      border-radius: 12px;
+      max-width: 620px;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 0.72rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #2d1e17;
+    }
+    .search-bar input:focus { outline: 2px solid var(--secondary); }
+    .visitor-counter {
+      margin-top: 0.85rem;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255,255,255,0.36);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-weight: 700;
+    }
+
+    /* =======================
+       Featured Recipes
+    ======================== */
+    .recipe-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .recipe-card {
+      overflow: hidden;
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .recipe-card:hover { transform: translateY(-5px); }
+    .recipe-body {
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      height: 100%;
+    }
+    .badge-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      flex-wrap: wrap;
+    }
+    .price-tag {
+      align-self: flex-start;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .stars { display: flex; gap: 0.15rem; margin-top: auto; }
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: #c8b2a3;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .star-btn.active { color: #f2a72e; }
+    .recipe-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    /* =======================
+       Recipe Details + Filters
+    ======================== */
+    .filter-wrap {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .filter-chip.active,
+    .filter-chip:hover,
+    .filter-chip:focus-visible {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      outline: none;
+    }
+    .detail-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .detail-card { padding: 1rem; }
+    .detail-card ul, .detail-card ol { margin-left: 1.1rem; }
+    .detail-card li { margin: 0.2rem 0; }
+
+    /* =======================
+       Nutrition Section
+    ======================== */
+    .nutrition-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .nutrition-card { padding: 1rem; }
+    .stat {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: "Playfair Display", serif;
+    }
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    /* =======================
+       Cuisines Section
+    ======================== */
+    .cuisine-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .cuisine-card {
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .cuisine-card:hover { transform: translateY(-4px); }
+    .cuisine-card .content { padding: 0.9rem; }
+
+    /* =======================
+       Menu Carousel
+    ======================== */
+    .carousel {
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+    }
+    .track {
+      display: flex;
+      transition: transform 0.45s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+    .slide-info h3 { font-family: "Playfair Display", serif; }
+    .slide-price { color: var(--primary); font-weight: 700; margin-top: 0.35rem; }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.88);
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .arrow.prev { left: 10px; }
+    .arrow.next { right: 10px; }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.7rem 0 0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: #dcbcab;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--primary); }
+
+    /* =======================
+       Delivery Partners
+    ======================== */
+    .partner-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.8rem;
+    }
+    .partner-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+    .partner-link img { width: 24px; height: 24px; border-radius: 0; }
+    .partner-link:hover,
+    .partner-link:focus-visible {
+      transform: translateY(-3px);
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* =======================
+       Blog Section
+    ======================== */
+    .blog-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .blog-card { overflow: hidden; }
+    .blog-content { padding: 0.9rem; }
+
+    /* =======================
+       Newsletter + Contact
+    ======================== */
+    .newsletter {
+      margin-top: 1rem;
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 90%, #fff), color-mix(in srgb, var(--secondary) 90%, #fff));
+      color: #fff;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.72rem;
+      border: none;
+      border-radius: 9px;
+    }
+    .status { margin-top: 0.45rem; font-weight: 700; min-height: 1.4em; }
+
+    .contact-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .contact-card { padding: 1rem; }
+    .contact-form { display: grid; gap: 0.8rem; }
+    .field label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 0.74rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: 2px solid var(--secondary);
+      border-color: var(--secondary);
+    }
+    .map-placeholder {
+      margin-top: 0.8rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* =======================
+       Footer
+    ======================== */
+    .footer {
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-grid {
+      padding: 2rem 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .footer h4 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 0.45rem;
+      color: var(--primary);
+    }
+    .footer ul { list-style: none; }
+    .footer li { margin: 0.28rem 0; color: var(--text-muted); }
+    .footer-social {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .footer-social a {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+    }
+    .footer-social img { width: 15px; height: 15px; border-radius: 0; }
+    .copyright {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 0.8rem 0 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =======================
+       Reveal Animations
+    ======================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle { display: none; }
+      .nav-links {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        background: transparent;
+        border: none;
+        padding: 0;
+        max-height: none;
+        opacity: 1;
+        overflow: visible;
+        transform: none;
+        pointer-events: auto;
+        transition: none;
+      }
+      .social-top { display: flex; }
+      .slide { grid-template-columns: 1fr 1.1fr; align-items: center; }
+      .contact-grid { grid-template-columns: 0.95fr 1.05fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to main content</a>
+
+  <!-- =======================
+       Header Section
+  ======================== -->
+  <header class="header" aria-label="Main header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Rks Delights</a>
+
+      <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+
+      <nav aria-label="Primary navigation">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#nutrition">Nutrition</a></li>
+          <li><a href="#cuisines">Cuisines</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="searchFocusBtn" class="icon-btn" aria-label="Focus recipe search">&#128269;</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle light and dark theme">&#9788;</button>
+        <div class="social-top" aria-label="Social media links">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube"></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="X"></a>
+          <a href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp"></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =======================
+         Hero Section
+    ======================== -->
+    <section id="home" class="hero">
+      <div class="container hero-content reveal">
+        <h1>Premium flavors, healthy inspiration, and food joy in every bite.</h1>
+        <p>
+          Welcome to Rks Delights - your modern destination for vibrant recipes, wellness-forward nutrition, and irresistible menu experiences made for food lovers, home cooks, and online customers.
+        </p>
+        <form id="heroSearchForm" class="search-bar" aria-label="Quick recipe search">
+          <label for="heroSearchInput" class="sr-only">Search recipes</label>
+          <input id="heroSearchInput" type="search" placeholder="Search recipes, cuisines, or healthy meal ideas...">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div class="hero-actions">
+          <a href="#recipes" class="btn btn-primary">Explore Recipes</a>
+          <a href="#delivery" class="btn btn-secondary">Order Now</a>
+        </div>
+        <p class="visitor-counter" id="visitorCounter" aria-live="polite">Visitors: 12,584</p>
+      </div>
+    </section>
+
+    <!-- =======================
+         Featured Recipes Section
+    ======================== -->
+    <section id="recipes" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Featured Recipes & Signature Dishes</h2>
+        <p class="section-subtitle reveal">Handpicked recipes that blend comfort, health, and restaurant-style appeal for your home kitchen. Every dish includes serving stats, nutrition snapshot, and INR pricing.</p>
+
+        <div class="recipe-grid">
+          <article class="card recipe-card reveal" data-recipe="butter chicken">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80" alt="Creamy butter chicken served in a traditional bowl">
+            <div class="recipe-body">
+              <h3>Butter Chicken</h3>
+              <p>Creamy tomato gravy with smoky spices and tender chicken chunks.</p>
+              <div class="badge-line"><span>Indian</span><span>Prep: 25 min</span><span>Serves: 4</span><span>420 kcal</span></div>
+              <span class="price-tag">INR 349</span>
+              <div class="stars" aria-label="Rate Butter Chicken"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="paneer tikka">
+            <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80" alt="Paneer tikka skewers with vegetables and chutney">
+            <div class="recipe-body">
+              <h3>Paneer Tikka</h3>
+              <p>Char-grilled paneer cubes marinated in yogurt and aromatic spices.</p>
+              <div class="badge-line"><span>Indian</span><span>Prep: 20 min</span><span>Serves: 3</span><span>310 kcal</span></div>
+              <span class="price-tag">INR 279</span>
+              <div class="stars" aria-label="Rate Paneer Tikka"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="pasta primavera">
+            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?auto=format&fit=crop&w=900&q=80" alt="Pasta primavera with colorful vegetables">
+            <div class="recipe-body">
+              <h3>Pasta Primavera</h3>
+              <p>Italian pasta tossed with seasonal vegetables and light herb sauce.</p>
+              <div class="badge-line"><span>Italian</span><span>Prep: 18 min</span><span>Serves: 2</span><span>360 kcal</span></div>
+              <span class="price-tag">INR 299</span>
+              <div class="stars" aria-label="Rate Pasta Primavera"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="hakka noodles">
+            <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=900&q=80" alt="Hakka noodles stir fried with vegetables">
+            <div class="recipe-body">
+              <h3>Hakka Noodles</h3>
+              <p>Wok-tossed noodles with crunchy vegetables and umami-rich sauces.</p>
+              <div class="badge-line"><span>Asian</span><span>Prep: 16 min</span><span>Serves: 2</span><span>390 kcal</span></div>
+              <span class="price-tag">INR 259</span>
+              <div class="stars" aria-label="Rate Hakka Noodles"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="veg biryani">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80" alt="Veg biryani layered with saffron rice">
+            <div class="recipe-body">
+              <h3>Veg Biryani</h3>
+              <p>Saffron rice layered with vegetables, mint, and fragrant spices.</p>
+              <div class="badge-line"><span>Indian</span><span>Prep: 35 min</span><span>Serves: 4</span><span>440 kcal</span></div>
+              <span class="price-tag">INR 289</span>
+              <div class="stars" aria-label="Rate Veg Biryani"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="chicken shawarma">
+            <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80" alt="Chicken shawarma wrap with sauces and salad">
+            <div class="recipe-body">
+              <h3>Chicken Shawarma</h3>
+              <p>Juicy marinated chicken wraps with garlic sauce and fresh veggies.</p>
+              <div class="badge-line"><span>Continental</span><span>Prep: 22 min</span><span>Serves: 2</span><span>410 kcal</span></div>
+              <span class="price-tag">INR 319</span>
+              <div class="stars" aria-label="Rate Chicken Shawarma"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="caesar salad">
+            <img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=900&q=80" alt="Classic caesar salad with croutons and dressing">
+            <div class="recipe-body">
+              <h3>Caesar Salad</h3>
+              <p>Crisp lettuce, parmesan, and house dressing for a fresh healthy bite.</p>
+              <div class="badge-line"><span>Healthy</span><span>Prep: 12 min</span><span>Serves: 2</span><span>240 kcal</span></div>
+              <span class="price-tag">INR 229</span>
+              <div class="stars" aria-label="Rate Caesar Salad"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="margherita pizza">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=80" alt="Margherita pizza with melted mozzarella and basil">
+            <div class="recipe-body">
+              <h3>Margherita Pizza</h3>
+              <p>Stone-baked classic with rich tomato sauce, mozzarella, and basil.</p>
+              <div class="badge-line"><span>Italian</span><span>Prep: 28 min</span><span>Serves: 3</span><span>460 kcal</span></div>
+              <span class="price-tag">INR 329</span>
+              <div class="stars" aria-label="Rate Margherita Pizza"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="sushi bowl">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80" alt="Colorful sushi bowl with rice and salmon">
+            <div class="recipe-body">
+              <h3>Sushi Bowl</h3>
+              <p>Deconstructed sushi with rice, avocado, salmon, and sesame crunch.</p>
+              <div class="badge-line"><span>Asian</span><span>Prep: 20 min</span><span>Serves: 2</span><span>370 kcal</span></div>
+              <span class="price-tag">INR 369</span>
+              <div class="stars" aria-label="Rate Sushi Bowl"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card recipe-card reveal" data-recipe="chocolate lava cake">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80" alt="Chocolate lava cake with molten center">
+            <div class="recipe-body">
+              <h3>Chocolate Lava Cake</h3>
+              <p>Warm decadent dessert with gooey center and silky cocoa notes.</p>
+              <div class="badge-line"><span>Dessert</span><span>Prep: 18 min</span><span>Serves: 2</span><span>520 kcal</span></div>
+              <span class="price-tag">INR 249</span>
+              <div class="stars" aria-label="Rate Chocolate Lava Cake"></div>
+              <div class="recipe-buttons">
+                <button class="btn btn-secondary">View Recipe</button>
+                <button class="btn btn-primary">Order Now</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Recipe Details Section
+    ======================== -->
+    <section class="section" id="recipe-details">
+      <div class="container">
+        <h2 class="section-title reveal">Recipe Details & Smart Filters</h2>
+        <p class="section-subtitle reveal">Choose dishes by cuisine and dietary style, then explore ingredients and simple preparation steps made for practical home cooking.</p>
+
+        <div class="filter-wrap reveal" role="group" aria-label="Recipe detail filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="indian">Indian</button>
+          <button class="filter-chip" data-filter="italian">Italian</button>
+          <button class="filter-chip" data-filter="asian">Asian</button>
+          <button class="filter-chip" data-filter="vegetarian">Vegetarian</button>
+          <button class="filter-chip" data-filter="high-protein">High Protein</button>
+          <button class="filter-chip" data-filter="low-carb">Low Carb</button>
+        </div>
+
+        <div class="detail-grid">
+          <article class="card detail-card reveal" data-tags="indian high-protein">
+            <h3>Butter Chicken - Home Style</h3>
+            <p><strong>Ingredients:</strong></p>
+            <ul>
+              <li>Chicken thigh pieces, yogurt, ginger-garlic paste</li>
+              <li>Tomato puree, butter, cream, garam masala</li>
+            </ul>
+            <p><strong>Steps:</strong></p>
+            <ol>
+              <li>Marinate chicken and grill lightly.</li>
+              <li>Cook tomato-butter masala until rich.</li>
+              <li>Add chicken, simmer, finish with cream.</li>
+            </ol>
+          </article>
+
+          <article class="card detail-card reveal" data-tags="italian vegetarian">
+            <h3>Pasta Primavera - Garden Fresh</h3>
+            <p><strong>Ingredients:</strong> Penne, olive oil, zucchini, broccoli, parmesan, basil.</p>
+            <p><strong>Steps:</strong></p>
+            <ol>
+              <li>Boil pasta until al dente.</li>
+              <li>Saute vegetables in olive oil and garlic.</li>
+              <li>Toss pasta and finish with herbs.</li>
+            </ol>
+          </article>
+
+          <article class="card detail-card reveal" data-tags="asian low-carb">
+            <h3>Sesame Chicken Lettuce Wrap</h3>
+            <p><strong>Ingredients:</strong> Minced chicken, ginger, soy, sesame, lettuce cups.</p>
+            <p><strong>Steps:</strong></p>
+            <ol>
+              <li>Cook chicken with ginger and garlic.</li>
+              <li>Add soy-sesame glaze.</li>
+              <li>Spoon into lettuce cups and serve.</li>
+            </ol>
+          </article>
+
+          <article class="card detail-card reveal" data-tags="vegetarian low-carb">
+            <h3>Herbed Cottage Cheese Bowl</h3>
+            <p><strong>Ingredients:</strong> Cottage cheese, cucumber, peppers, olive oil, herbs.</p>
+            <p><strong>Steps:</strong></p>
+            <ol>
+              <li>Cube and season cottage cheese.</li>
+              <li>Add chopped veggies and herbs.</li>
+              <li>Drizzle lemon-olive dressing and enjoy.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Nutrition Section
+    ======================== -->
+    <section id="nutrition" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Nutrition & Healthy Eating Insights</h2>
+        <p class="section-subtitle reveal">Healthy eating is about balance, consistency, and mindful portions. Use macro cues and nutrient-rich ingredients to fuel your day with confidence.</p>
+
+        <div class="nutrition-grid">
+          <article class="card nutrition-card reveal">
+            <h3>Protein Focus</h3>
+            <p class="stat">95g/day</p>
+            <p>Supports muscle recovery and satiety for active lifestyles.</p>
+            <div class="bar" aria-hidden="true"><span style="width: 76%"></span></div>
+          </article>
+          <article class="card nutrition-card reveal">
+            <h3>Carbohydrates</h3>
+            <p class="stat">230g/day</p>
+            <p>Prefer whole grains and fiber-rich choices for stable energy.</p>
+            <div class="bar" aria-hidden="true"><span style="width: 64%"></span></div>
+          </article>
+          <article class="card nutrition-card reveal">
+            <h3>Healthy Fats</h3>
+            <p class="stat">65g/day</p>
+            <p>Include nuts, olive oil, and seeds for hormone and heart health.</p>
+            <div class="bar" aria-hidden="true"><span style="width: 58%"></span></div>
+          </article>
+          <article class="card nutrition-card reveal">
+            <h3>Fiber Intake</h3>
+            <p class="stat">30g/day</p>
+            <p>Improves digestion and helps maintain long-lasting fullness.</p>
+            <div class="bar" aria-hidden="true"><span style="width: 83%"></span></div>
+          </article>
+          <article class="card nutrition-card reveal">
+            <h3>Daily Calories</h3>
+            <p class="stat">2,100</p>
+            <p>Adjust portions by activity level and individual health goals.</p>
+            <div class="bar" aria-hidden="true"><span style="width: 70%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Cuisines Section
+    ======================== -->
+    <section id="cuisines" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Explore World Cuisines</h2>
+        <p class="section-subtitle reveal">Every cuisine tells a story of culture, ingredients, and tradition. Discover flavors that fit your mood, health goals, and mealtime style.</p>
+
+        <div class="cuisine-grid">
+          <article class="card cuisine-card reveal">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" alt="Indian feast with curries and breads">
+            <div class="content">
+              <h3>Indian</h3>
+              <p>Bold spices, layered gravies, and comfort-rich classics. Indian cuisine celebrates depth of flavor and warm hospitality.</p>
+            </div>
+          </article>
+          <article class="card cuisine-card reveal">
+            <img src="https://images.unsplash.com/photo-1625944525533-473f1f0f5b1d?auto=format&fit=crop&w=900&q=80" alt="Italian pasta and fresh ingredients">
+            <div class="content">
+              <h3>Italian</h3>
+              <p>Simple ingredients, artisanal textures, and timeless recipes. Italian cooking highlights freshness and elegant balance.</p>
+            </div>
+          </article>
+          <article class="card cuisine-card reveal">
+            <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80" alt="Asian dishes with noodles and sushi">
+            <div class="content">
+              <h3>Asian</h3>
+              <p>Fast wok techniques, savory umami, and vibrant sauces. Asian cuisine delivers exciting flavor combinations and texture.</p>
+            </div>
+          </article>
+          <article class="card cuisine-card reveal">
+            <img src="https://images.unsplash.com/photo-1625944230939-2d326f2f0f40?auto=format&fit=crop&w=900&q=80" alt="Continental meal with grilled meats and veggies">
+            <div class="content">
+              <h3>Continental</h3>
+              <p>Refined plating, herb-forward sauces, and globally loved classics. Perfect for premium dining and modern comfort menus.</p>
+            </div>
+          </article>
+          <article class="card cuisine-card reveal">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Healthy meal bowls with greens and grains">
+            <div class="content">
+              <h3>Healthy Meals</h3>
+              <p>Nutrient-dense bowls, lean proteins, and fresh produce. Designed to energize your day without compromising on taste.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Interactive Menu Carousel
+    ======================== -->
+    <section id="menu" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Signature Menu Carousel</h2>
+        <p class="section-subtitle reveal">Swipe through crowd favorites and discover premium dishes crafted for both dine-in inspiration and online ordering convenience.</p>
+
+        <div class="carousel reveal" aria-label="Featured menu carousel">
+          <div id="carouselTrack" class="track">
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80" alt="Butter chicken plated with rice">
+              <div class="slide-info">
+                <h3>Royal Butter Chicken Platter</h3>
+                <p>A chef-crafted comfort classic with creamy tomato richness and aromatic spices.</p>
+                <p class="slide-price">INR 349</p>
+              </div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80" alt="Pasta with vegetables and herbs">
+              <div class="slide-info">
+                <h3>Garden Pasta Primavera</h3>
+                <p>Colorful vegetables, silky sauce, and premium pasta texture in every forkful.</p>
+                <p class="slide-price">INR 299</p>
+              </div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80" alt="Dessert served with chocolate drizzle">
+              <div class="slide-info">
+                <h3>Chocolate Lava Celebration</h3>
+                <p>Rich dessert indulgence with a warm, molten center and gourmet presentation.</p>
+                <p class="slide-price">INR 249</p>
+              </div>
+            </article>
+          </div>
+          <button id="prevBtn" class="arrow prev" aria-label="Previous slide">&#10094;</button>
+          <button id="nextBtn" class="arrow next" aria-label="Next slide">&#10095;</button>
+        </div>
+        <div id="carouselDots" class="dots" aria-label="Carousel indicators"></div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Delivery Partners Section
+    ======================== -->
+    <section id="delivery" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Order with Trusted Delivery Partners</h2>
+        <p class="section-subtitle reveal">Choose your favorite app and enjoy Rks Delights at your doorstep with convenience and speed.</p>
+        <!-- Actual ordering integration requires business approval, merchant onboarding, and partner API access. -->
+        <div class="partner-grid">
+          <a class="partner-link reveal" href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer" aria-label="Order on Swiggy">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/swiggy.svg" alt="Swiggy logo">Swiggy
+          </a>
+          <a class="partner-link reveal" href="https://www.zomato.com" target="_blank" rel="noopener noreferrer" aria-label="Order on Zomato">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/zomato.svg" alt="Zomato logo">Zomato
+          </a>
+          <a class="partner-link reveal" href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer" aria-label="Order on Uber Eats">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/ubereats.svg" alt="Uber Eats logo">Uber Eats
+          </a>
+          <a class="partner-link reveal" href="https://www.foodpanda.com" target="_blank" rel="noopener noreferrer" aria-label="Order on Foodpanda">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/foodpanda.svg" alt="Foodpanda logo">Foodpanda
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Blog Section
+    ======================== -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Latest from the Rks Delights Blog</h2>
+        <p class="section-subtitle reveal">Food trends, healthy habits, and practical cooking wisdom to make your kitchen journey easier and tastier.</p>
+
+        <div class="blog-grid">
+          <article class="card blog-card reveal">
+            <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80" alt="Fresh ingredients on wooden table">
+            <div class="blog-content">
+              <h3>Top Food Trends of the Year</h3>
+              <p>From global fusion bowls to mindful snacking, discover what customers are loving right now.</p>
+              <button class="btn btn-secondary">Read More</button>
+            </div>
+          </article>
+          <article class="card blog-card reveal">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Meal prep boxes with healthy food">
+            <div class="blog-content">
+              <h3>Healthy Cooking in 30 Minutes</h3>
+              <p>Simple prep strategies to build balanced meals quickly without sacrificing flavor.</p>
+              <button class="btn btn-secondary">Read More</button>
+            </div>
+          </article>
+          <article class="card blog-card reveal">
+            <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=900&q=80" alt="Spices and herbs arranged in bowls">
+            <div class="blog-content">
+              <h3>Kitchen Tips Every Home Cook Needs</h3>
+              <p>Smart knife habits, seasoning tricks, and plating tips to instantly elevate your cooking.</p>
+              <button class="btn btn-secondary">Read More</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Newsletter Section
+    ======================== -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter reveal" aria-label="Newsletter sign up">
+          <h2 class="section-title" style="font-size:clamp(1.3rem,3vw,2rem); color:#fff;">Stay Updated with Fresh Recipes</h2>
+          <p>Subscribe for weekly recipes, healthy eating ideas, and exclusive menu highlights from Rks Delights.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input id="newsletterEmail" type="email" placeholder="Enter your email address" required>
+            <button class="btn btn-secondary" type="submit">Subscribe</button>
+          </form>
+          <p id="newsletterStatus" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         Contact Section
+    ======================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Contact Rks Delights</h2>
+        <p class="section-subtitle reveal">Share your feedback, catering requests, or recipe questions. We are happy to help.</p>
+
+        <div class="contact-grid">
+          <article class="card contact-card reveal">
+            <h3>Business Contact</h3>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Email:</strong> hello@rksdelights.com</p>
+            <p><strong>Address:</strong> 24 Gourmet Avenue, Bengaluru, Karnataka, India</p>
+            <div class="map-placeholder" role="img" aria-label="Map placeholder showing business location">
+              <p>Map Placeholder<br>Embed Google Maps here for live navigation.</p>
+            </div>
+          </article>
+
+          <article class="card contact-card reveal">
+            <form id="contactForm" class="contact-form" aria-label="Contact form">
+              <div class="field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="Enter your email" required>
+              </div>
+              <div class="field">
+                <label for="address">Address</label>
+                <input id="address" name="address" type="text" placeholder="Street, city, state" required>
+              </div>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit & Download Backup</button>
+              <p id="contactStatus" class="status" aria-live="polite"></p>
+            </form>
+            <!-- Real database storage requires backend or third-party integration; static sites cannot persist a true server-side database by themselves. -->
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================
+       Footer Section
+  ======================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <section>
+        <h4>Rks Delights</h4>
+        <p style="color:var(--text-muted);">Where warmth meets flavor. Crafted for cravings, balanced for wellness.</p>
+      </section>
+      <section>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#nutrition">Nutrition</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </section>
+      <section>
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Mon-Fri: 10:00 AM - 10:00 PM</li>
+          <li>Sat-Sun: 9:00 AM - 11:00 PM</li>
+          <li>Online Orders: 24/7</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Delivery Partners</h4>
+        <ul>
+          <li><a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer">Swiggy</a></li>
+          <li><a href="https://www.zomato.com" target="_blank" rel="noopener noreferrer">Zomato</a></li>
+          <li><a href="https://www.ubereats.com" target="_blank" rel="noopener noreferrer">Uber Eats</a></li>
+          <li><a href="https://www.foodpanda.com" target="_blank" rel="noopener noreferrer">Foodpanda</a></li>
+        </ul>
+      </section>
+      <section>
+        <h4>Social</h4>
+        <div class="footer-social">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook icon"></a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram icon"></a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube icon"></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="X icon"></a>
+          <a href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp icon"></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn icon"></a>
+        </div>
+      </section>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 Rks Delights. Savor Smart. Eat Fresh. Live Delighted.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =======================
+    // Lightweight Image Performance Tweaks
+    // =======================
+    document.querySelectorAll("#recipes img, #cuisines img, #menu img, #delivery img, #blog img, footer img").forEach((img) => {
+      img.loading = "lazy";
+      img.decoding = "async";
+    });
+
+    // =======================
+    // Mobile Navbar Toggle
+    // =======================
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // =======================
+    // Theme Toggle (Light/Dark)
+    // =======================
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme");
+      if (current === "dark") {
+        root.removeAttribute("data-theme");
+        themeToggle.innerHTML = "&#9788;";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        themeToggle.innerHTML = "&#9789;";
+      }
+    });
+
+    // =======================
+    // Hero Search + Focus Shortcut
+    // =======================
+    const heroSearchInput = document.getElementById("heroSearchInput");
+    const heroSearchForm = document.getElementById("heroSearchForm");
+    const searchFocusBtn = document.getElementById("searchFocusBtn");
+    searchFocusBtn.addEventListener("click", () => heroSearchInput.focus());
+
+    heroSearchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = heroSearchInput.value.trim().toLowerCase();
+      if (!query) return;
+      const recipeCards = document.querySelectorAll(".recipe-card");
+      const match = Array.from(recipeCards).find((card) =>
+        card.textContent.toLowerCase().includes(query)
+      );
+      if (match) {
+        document.getElementById("recipes").scrollIntoView({ behavior: "smooth" });
+        match.style.outline = "3px solid #f39a2f";
+        setTimeout(() => { match.style.outline = ""; }, 1400);
+      } else {
+        alert("No matching recipe found. Try another keyword.");
+      }
+    });
+
+    // =======================
+    // Simulated Visitor Counter
+    // NOTE: Real visitor counting requires backend or analytics integration.
+    // =======================
+    const visitorCounter = document.getElementById("visitorCounter");
+    const baseVisitors = 12584;
+    const randomBoost = Math.floor(Math.random() * 300);
+    visitorCounter.textContent = `Visitors: ${(baseVisitors + randomBoost).toLocaleString("en-IN")}`;
+
+    // =======================
+    // Star Rating Interaction
+    // =======================
+    const starContainers = document.querySelectorAll(".stars");
+    starContainers.forEach((container) => {
+      for (let i = 1; i <= 5; i += 1) {
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "star-btn";
+        star.innerHTML = "&#9733;";
+        star.setAttribute("aria-label", `Rate ${i} star${i > 1 ? "s" : ""}`);
+        star.addEventListener("click", () => {
+          const all = container.querySelectorAll(".star-btn");
+          all.forEach((btn, idx) => btn.classList.toggle("active", idx < i));
+        });
+        container.appendChild(star);
+      }
+    });
+
+    // =======================
+    // Recipe Detail Filters
+    // =======================
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const detailCards = document.querySelectorAll(".detail-card");
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((btn) => btn.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.filter;
+        detailCards.forEach((card) => {
+          const tags = card.dataset.tags || "";
+          card.style.display = filter === "all" || tags.includes(filter) ? "block" : "none";
+        });
+      });
+    });
+
+    // =======================
+    // Menu Carousel + Indicators
+    // =======================
+    const track = document.getElementById("carouselTrack");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsWrap = document.getElementById("carouselDots");
+    let currentSlide = 0;
+
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = `dot ${index === currentSlide ? "active" : ""}`;
+        dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+        dot.addEventListener("click", () => {
+          currentSlide = index;
+          updateCarousel();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      renderDots();
+    }
+    function goNext() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateCarousel();
+    }
+    function goPrev() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+    nextBtn.addEventListener("click", goNext);
+    prevBtn.addEventListener("click", goPrev);
+    updateCarousel();
+    setInterval(goNext, 5000);
+
+    // =======================
+    // Newsletter Validation
+    // =======================
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterEmail = document.getElementById("newsletterEmail");
+    const newsletterStatus = document.getElementById("newsletterStatus");
+    newsletterForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = newsletterEmail.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        newsletterStatus.style.color = "#ffe3e3";
+        newsletterStatus.textContent = "Please enter a valid email address.";
+        return;
+      }
+      newsletterStatus.style.color = "#e6ffe7";
+      newsletterStatus.textContent = "Subscribed successfully! Fresh updates are on the way.";
+      newsletterForm.reset();
+    });
+
+    // =======================
+    // Contact Form Validation + JSON Backup Export
+    // =======================
+    const contactForm = document.getElementById("contactForm");
+    const contactStatus = document.getElementById("contactStatus");
+    const submittedContacts = []; // Temporary in-memory storage for current browser session.
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const phoneOk = /^[0-9+\-\s]{7,20}$/.test(phone);
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!fullName || !phone || !email || !address || !message) {
+        contactStatus.style.color = "var(--danger)";
+        contactStatus.textContent = "Please fill all required fields.";
+        return;
+      }
+      if (!phoneOk) {
+        contactStatus.style.color = "var(--danger)";
+        contactStatus.textContent = "Please enter a valid phone number.";
+        return;
+      }
+      if (!emailOk) {
+        contactStatus.style.color = "var(--danger)";
+        contactStatus.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      const entry = {
+        submittedAt: new Date().toISOString(),
+        fullName,
+        phone,
+        email,
+        address,
+        message
+      };
+      submittedContacts.push(entry);
+
+      const blob = new Blob([JSON.stringify(submittedContacts, null, 2)], { type: "application/json" });
+      const downloadLink = document.createElement("a");
+      downloadLink.href = URL.createObjectURL(blob);
+      downloadLink.download = "rks-delights-contact-backup.json";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      URL.revokeObjectURL(downloadLink.href);
+
+      contactStatus.style.color = "var(--success)";
+      contactStatus.textContent = "Submission successful. Backup file downloaded.";
+      contactForm.reset();
+    });
+
+    // =======================
+    // Scroll Reveal Animations
+    // =======================
+    const revealItems = document.querySelectorAll(".reveal");
+    revealItems.forEach((item, index) => {
+      const delayStep = (index % 8) * 45;
+      item.style.setProperty("--reveal-delay", `${delayStep}ms`);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    revealItems.forEach((item) => observer.observe(item));
+
+    // =======================
+    // Active Nav Link on Scroll
+    // =======================
+    const trackedSections = document.querySelectorAll("section[id]");
+    const navAnchorMap = new Map(
+      Array.from(document.querySelectorAll(".nav-links a"))
+        .map((link) => [link.getAttribute("href"), link])
+    );
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navAnchorMap.forEach((anchor) => anchor.classList.remove("active"));
+        const currentAnchor = navAnchorMap.get(id);
+        if (currentAnchor) currentAnchor.classList.add("active");
+      });
+    }, { threshold: 0.5 });
+    trackedSections.forEach((section) => navObserver.observe(section));
+
+    // =======================
+    // Subtle Hero Parallax (performance-safe)
+    // =======================
+    const heroSection = document.getElementById("home");
+    let rafId = 0;
+    function updateHeroParallax() {
+      if (!heroSection) return;
+      const offset = Math.min(window.scrollY * 0.2, 90);
+      heroSection.style.backgroundPosition = `center calc(50% + ${offset}px)`;
+      rafId = 0;
+    }
+    window.addEventListener("scroll", () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+  </script>
+</body>
+</html>
